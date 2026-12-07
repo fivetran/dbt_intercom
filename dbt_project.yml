@@ -1,6 +1,6 @@
 config-version: 2
 name: 'intercom'
-version: '1.9.0'
+version: '1.10.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
   intercom:
@@ -11,7 +11,7 @@ models:
     staging:
       +schema: stg_intercom
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   intercom:
     admin: "{{ source('intercom', 'admin') }}"
